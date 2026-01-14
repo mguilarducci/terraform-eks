@@ -9,6 +9,23 @@ Terragrunt-based EKS cluster configuration with dev/prod environments.
 - Terragrunt >= 0.50
 - kubectl
 
+## Bootstrap (First-Time Setup)
+
+Before using Terragrunt, create the S3 bucket and DynamoDB table for state management:
+
+```bash
+cd bootstrap
+terraform init
+terraform plan
+terraform apply
+```
+
+This creates:
+- S3 bucket: `terraform-state-{your-account-id}` (versioned, encrypted)
+- DynamoDB table: `terraform-locks` (for state locking)
+
+**Note:** The bootstrap module uses local state. Keep the `bootstrap/terraform.tfstate` file safe or migrate it to S3 after creation.
+
 ## Structure
 
 ```
