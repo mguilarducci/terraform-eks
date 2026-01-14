@@ -1,7 +1,7 @@
 # Root terragrunt.hcl - Backend and provider configuration
 
 locals {
-  common_vars = read_terragrunt_config(find_in_parent_folders("common.hcl"))
+  common_vars = read_terragrunt_config("${get_terragrunt_dir()}/common.hcl")
   region      = local.common_vars.locals.region
   project     = local.common_vars.locals.project
 }
