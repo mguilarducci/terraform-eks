@@ -1,0 +1,11 @@
+# Claude Code
+.claude/
+
+# Documentation
+docs/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
